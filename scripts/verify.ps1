@@ -2,6 +2,7 @@ param([Parameter(Mandatory)][string]$Archive, [string]$Screenshots)
 $ErrorActionPreference = 'Stop'
 $sandbox = Join-Path ([IO.Path]::GetTempPath()) ('replay-check-' + [guid]::NewGuid())
 Expand-Archive -LiteralPath $Archive -DestinationPath $sandbox
+$env:LOCALAPPDATA = $sandbox
 $homeDir = Join-Path $sandbox 'OBS Replay Helper'
 $items = (Get-ChildItem -LiteralPath $homeDir | Sort-Object Name).Name
 if (($items -join ',') -ne 'app,README.txt,replay-notify.lua,Setup.vbs') { throw 'Unexpected package layout' }
@@ -27,6 +28,13 @@ function Preview([string]$name) {
     try { $encoder.Save($file) } finally { $file.Dispose() }
 }
 Preview setup
+Click LightMode
+Preview light
+$second = [ReplaySetup]::new($homeDir)
+if ($second.View.Resources['Base'].Color.ToString() -ne '#FFFFFFFF') { throw 'Light preference not saved' }
+Click SystemMode
+Click DarkMode
+if ($wizard.View.Resources['Base'].Color.ToString() -ne '#FF101113') { throw 'Dark theme failed' }
 Click NotifyTab
 Preview notifications
 Click ClipsTab

@@ -6,7 +6,7 @@
 
 Press your save hotkey. Hear the chime, see the game name, and find the clip in its own folder.
 
-<img src="docs/overlay.png" alt="Replay saved for Counter-Strike 2, with a green countdown bar" width="318">
+<img src="docs/overlay.png" alt="Replay saved for Counter-Strike 2, with a green countdown bar">
 
 **[Download for Windows](https://github.com/masterus808/obs-replay-helper/releases/latest/download/OBS-Replay-Helper.zip)** &nbsp; · &nbsp; [Setup](#setup) &nbsp; · &nbsp; [Customize](#customize) &nbsp; · &nbsp; [Releases](https://github.com/masterus808/obs-replay-helper/releases)
 
@@ -25,6 +25,15 @@ Extract **OBS-Replay-Helper.zip** to a permanent folder. Keep the files together
 Double-click **`Setup.vbs`** to open the settings window without a terminal. The optional `app/Setup.cmd` launcher closes its terminal after launch. Exporting a profile leaves your existing profiles and scenes alone.
 
 ![Replay Helper setup with duration, memory, shortcut, folder and preview](docs/setup.png)
+
+**Appearance** is at the bottom of the sidebar. Choose **Dark** (default), **Light**, or **System** (follows the Windows app theme). Setup remembers your choice on this PC.
+
+<details>
+<summary>Preview the light theme</summary>
+
+![Replay buffer settings in light mode](docs/light.png)
+
+</details>
 
 1. Name the profile, choose the replay length and memory limit, and click the shortcut to record a key combination. Leave the recording folder blank to use the OBS default.
 2. Select **Export profile** and choose a parent folder. This is where the wizard saves the settings for import.
@@ -118,7 +127,7 @@ Use **Test notification** to preview a banner before saving. To edit settings by
 
 For sound and notifications only, set both `createSubdirectories` and `matchNvidiaFilenames` to `false` and leave `replayRootPath` as `"OBS"`.
 
-The settings window accepts banner durations of 1–15 seconds and sizes of 80–180%. Keep `app/config.lua` private if you enter personal file paths.
+The default banner is **100%** for **5 seconds**. Adjust duration from 1–15 seconds and size from 80–180%. Keep `app/config.lua` private if you enter personal file paths.
 
 ## Troubleshooting
 
