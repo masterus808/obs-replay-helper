@@ -16,4 +16,4 @@ Once the repository is public, a push to `main` that changes `VERSION` runs **Re
 
 For a failed run, inspect the tag and release first. If neither exists, choose **Actions → Release → Run workflow → main**. Existing tags and releases are never replaced. If a partial release exists, resolve it before retrying or use a new version.
 
-Only the release job receives write access. Pull request checks use a read-only token. Both jobs use standard public Linux runners and skip private repositories.
+Only the release job receives write access. Pull request checks use a read-only token. Automatic jobs skip private repositories. Before publication, a maintainer can explicitly enable private runner minutes on **Run workflow** for a single release from `main`. The release job uses a standard Linux runner with a two-minute timeout.

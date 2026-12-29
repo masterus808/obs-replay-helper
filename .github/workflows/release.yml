@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths: [VERSION]
   workflow_dispatch:
+    inputs:
+      allow_private:
+        description: Allow this run to use private Linux runner minutes
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -14,9 +19,13 @@ concurrency:
 
 jobs:
   publish:
-    if: github.repository == 'masterus808/obs-replay-helper' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'masterus808/obs-replay-helper' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event.repository.private == false ||
+       (github.event_name == 'workflow_dispatch' && inputs.allow_private))
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 2
     permissions:
       contents: write
     steps:
@@ -41,6 +50,15 @@ jobs:
             echo "::error::Tag $TAG already exists. Refusing to reuse a tag."
             exit 1
           fi
+          notes=()
+          if [[ "$TAG" != "v1.0.0" ]]; then
+            notes+=(--generate-notes --fail-on-no-commits)
+          fi
           gh release create "$TAG" dist/OBS-Replay-Helper.zip \
             --target "$GITHUB_SHA" --title "OBS Replay Helper ${TAG#v}" \
-            --notes-file dist/notes.md --generate-notes --fail-on-no-commits
+            --notes-file dist/notes.md "${notes[@]}"
+          expected="sha256:$(sha256sum dist/OBS-Replay-Helper.zip | cut -d' ' -f1)"
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" \
+            --jq '.assets[] | select(.name == "OBS-Replay-Helper.zip") | .digest')
+          [[ "$actual" == "$expected" ]] || { echo "::error::Release checksum mismatch"; exit 1; }
+          echo "Verified $TAG: $actual" >> "$GITHUB_STEP_SUMMARY"
