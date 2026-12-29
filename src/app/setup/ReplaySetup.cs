@@ -28,6 +28,13 @@ public sealed class ReplaySetup
     readonly string[] pages = { "Profile", "Notify", "Clips", "Boot", "Connect" };
     bool dirty;
     const string Flags = "--startreplaybuffer --minimize-to-tray";
+    readonly string themeFile = Path.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA"),
+        "OBS Replay Helper", "appearance.txt");
+    readonly string[] themes = { "Dark", "Light", "System" };
+    string theme = "Dark";
+    bool dark;
+    [DllImport("dwmapi.dll")]
+    static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 
     T Find<T>(string id) where T : FrameworkElement { return (T)View.FindName(id); }
 
@@ -101,7 +108,84 @@ public sealed class ReplaySetup
                 try { Save(); } catch (Exception ex) { e.Cancel = true; Message(ex.Message, true); }
             }
         };
+        foreach (var item in themes) {
+            string mode = item;
+            Find<Button>(mode + "Mode").Click += delegate {
+                theme = mode;
+                ApplyTheme();
+                Try(delegate {
+                    Directory.CreateDirectory(Path.GetDirectoryName(themeFile));
+                    File.WriteAllText(themeFile, mode);
+                });
+            };
+        }
+        try {
+            if (File.Exists(themeFile)) {
+                var saved = File.ReadAllText(themeFile).Trim();
+                if (Array.IndexOf(themes, saved) >= 0) theme = saved;
+            }
+        } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        View.SourceInitialized += delegate {
+            var source = (System.Windows.Interop.HwndSource)PresentationSource.FromVisual(View);
+            source.AddHook(WatchTheme);
+            SetTitleBar();
+        };
+        ApplyTheme();
         Navigate("Profile");
+    }
+
+    IntPtr WatchTheme(IntPtr hwnd, int message, IntPtr wp, IntPtr lp, ref bool handled) {
+        if (message == 0x001A && theme == "System")
+            View.Dispatcher.BeginInvoke(new Action(ApplyTheme));
+        return IntPtr.Zero;
+    }
+
+    static bool WindowsDark() {
+        try {
+            object light = Microsoft.Win32.Registry.GetValue(
+                @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
+                "AppsUseLightTheme", 1);
+            return light is int && (int)light == 0;
+        } catch (System.Security.SecurityException) { return true; }
+        catch (UnauthorizedAccessException) { return true; }
+    }
+
+    void SetTitleBar() {
+        var hwnd = new System.Windows.Interop.WindowInteropHelper(View).Handle;
+        if (hwnd == IntPtr.Zero) return;
+        int value = dark ? 1 : 0;
+        if (DwmSetWindowAttribute(hwnd, 20, ref value, 4) != 0)
+            DwmSetWindowAttribute(hwnd, 19, ref value, 4);
+    }
+
+    void Paint(string name, string night, string day) {
+        View.Resources[name] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(dark ? night : day));
+    }
+
+    void ApplyTheme() {
+        dark = theme == "Dark" || (theme == "System" && WindowsDark());
+        Paint("Base", "#101113", "#FFFFFF");
+        Paint("Sidebar", "#16171A", "#FAFAFB");
+        Paint("Panel", "#18191D", "#FFFFFF");
+        Paint("Field", "#202126", "#F8F8FA");
+        Paint("Line", "#2B2C32", "#E4E4E7");
+        Paint("Outline", "#393A42", "#DADAE0");
+        Paint("Ink", "#F4F4F5", "#18181B");
+        Paint("Muted", "#AFB0BA", "#64646E");
+        Paint("Accent", "#AEF388", "#18181B");
+        Paint("Selected", "#303137", "#E4E4E8");
+        Paint("TrackOff", "#656570", "#C4C4CC");
+        Paint("Problem", "#FFA18B", "#AB2020");
+        View.Resources["Sample"] = new LinearGradientBrush(
+            dark ? Color.FromRgb(37,54,51) : Color.FromRgb(222,230,251),
+            dark ? Color.FromRgb(47,44,65) : Color.FromRgb(253,227,215), 18);
+        foreach (string mode in themes) {
+            Button tab = Find<Button>(mode + "Mode");
+            tab.SetResourceReference(Control.BackgroundProperty, theme == mode ? "Selected" : "Field");
+            tab.SetResourceReference(Control.ForegroundProperty, theme == mode ? "Ink" : "Muted");
+            tab.SetResourceReference(Control.BorderBrushProperty, theme == mode ? "Outline" : "Field");
+        }
+        SetTitleBar();
     }
 
     void PrepareShortcut() {
@@ -148,8 +232,7 @@ public sealed class ReplaySetup
         page = next;
         foreach (string id in pages) {
             Find<StackPanel>(id + "Page").Visibility = page == id ? Visibility.Visible : Visibility.Collapsed;
-            Find<Button>(id + "Tab").Background = page == id ?
-                new SolidColorBrush(Color.FromRgb(228,228,233)) : Brushes.Transparent;
+            Find<Button>(id + "Tab").SetResourceReference(Control.BackgroundProperty, page == id ? "Selected" : "Sidebar");
         }
         Find<Button>("CopyProfile").IsEnabled = exported != null;
         Find<Button>("Export").Content = page == "Profile" ? "Export profile..." :
@@ -259,7 +342,7 @@ public sealed class ReplaySetup
 
     void Message(string text, bool error) {
         hint.Text = text;
-        hint.Foreground = error ? Brushes.Firebrick : Brushes.DimGray;
+        hint.SetResourceReference(TextBlock.ForegroundProperty, error ? "Problem" : "Muted");
     }
 
     void CancelCapture() {

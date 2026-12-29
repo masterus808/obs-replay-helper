@@ -26,6 +26,15 @@ Double-click **`Setup.vbs`** to open the settings window without a terminal. The
 
 ![Replay Helper setup with duration, memory, shortcut, folder and preview](docs/setup.png)
 
+**Appearance** is at the bottom of the sidebar. Choose **Dark** (default), **Light**, or **System** (follows the Windows app theme). Setup remembers your choice on this PC.
+
+<details>
+<summary>Preview the light theme</summary>
+
+![Replay buffer settings in light mode](docs/light.png)
+
+</details>
+
 1. Name the profile, choose the replay length and memory limit, and click the shortcut to record a key combination. Leave the recording folder blank to use the OBS default.
 2. Select **Export profile** and choose a parent folder. This is where the wizard saves the settings for import.
 3. In OBS, choose **Profile → Import** and select the new folder. Then select the imported profile under **Profile**.
