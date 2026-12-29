@@ -12,7 +12,7 @@ The package has an explicit file list. Add new runtime files to it. Keep the ups
 
 ## Releases
 
-Change `VERSION` to a new `MAJOR.MINOR.PATCH` number in a pull request. Once the repository is public, merging that change into `main` runs **Release**. It builds the ZIP, calculates its SHA-256, and publishes a GitHub release for the merge commit. Other merges leave releases alone.
+Once the repository is public, a push to `main` that changes `VERSION` runs **Release**. Maintainers can push a new `MAJOR.MINOR.PATCH` number directly or merge a contribution. The workflow builds the ZIP, calculates its SHA-256, and publishes a GitHub release for that commit. Other pushes leave releases alone.
 
 For a failed run, inspect the tag and release first. If neither exists, choose **Actions → Release → Run workflow → main**. Existing tags and releases are never replaced. If a partial release exists, resolve it before retrying or use a new version.
 

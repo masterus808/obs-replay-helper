@@ -4,22 +4,37 @@
 
 **NVIDIA App–style Instant Replay notifications for OBS Studio**
 
+[![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-2563eb?style=flat-square&labelColor=27272a)](#setup)
+[![OBS Studio 64-bit](https://img.shields.io/badge/OBS%20Studio-64--bit-52525b?style=flat-square&logo=obsstudio&logoColor=white&labelColor=27272a)](https://obsproject.com/)
+[![Code license: MIT](https://img.shields.io/badge/Code%20license-MIT-15803d?style=flat-square&labelColor=27272a)](LICENSE)
+[![Contributions welcome](https://img.shields.io/badge/PRs-welcome-7c3aed?style=flat-square&labelColor=27272a)](CONTRIBUTING.md)
+
 Press your save hotkey. Hear the chime, see the game name, and find the clip in its own folder.
 
 <img src="docs/overlay.png" alt="Replay saved for Counter-Strike 2, with a green countdown bar">
 
-**[Download for Windows](https://github.com/masterus808/obs-replay-helper/releases/latest/download/OBS-Replay-Helper.zip)** &nbsp; · &nbsp; [Setup](#setup) &nbsp; · &nbsp; [Customize](#customize) &nbsp; · &nbsp; [Releases](https://github.com/masterus808/obs-replay-helper/releases)
+[![Download the latest ZIP for Windows](https://img.shields.io/badge/Download_for_Windows-ZIP-a3e635?style=for-the-badge&logo=github&logoColor=white&labelColor=18181b)](https://github.com/masterus808/obs-replay-helper/releases/latest/download/OBS-Replay-Helper.zip)
 
-Windows 10 / 11 &nbsp; · &nbsp; 64-bit OBS Studio &nbsp; · &nbsp; No NVIDIA software required
+[Setup](#setup) &nbsp; · &nbsp; [Customize](#customize) &nbsp; · &nbsp; [Troubleshooting](#troubleshooting) &nbsp; · &nbsp; [Release notes](https://github.com/masterus808/obs-replay-helper/releases) &nbsp; · &nbsp; [Contribute](#contributing)
 
 </div>
 
-The five-second banner appears on the active monitor and lets clicks pass through. OBS handles recording. The helper uses its own overlay and works independently of the NVIDIA App.
+| When you save a replay | What happens |
+| :--- | :--- |
+| **On screen** | A five-second countdown appears on the active monitor. Clicks pass through to your game. |
+| **In your headphones** | A chime confirms the save. Pick your own WAV or turn the sound off. |
+| **In your recordings** | The helper sorts new clips by game and adds a timestamp. You can keep OBS filenames and folders instead. |
+
+OBS handles capture. The helper runs locally without NVIDIA software, a WebSocket connection, or an account.
 
 ## Setup
 
-Extract **OBS-Replay-Helper.zip** to a permanent folder. Keep the files together. Open OBS in normal mode and check that your game appears in the preview and the audio meters move.
+Extract [**OBS-Replay-Helper.zip**](https://github.com/masterus808/obs-replay-helper/releases/latest/download/OBS-Replay-Helper.zip) to a permanent folder. Keep the files together. Open OBS in normal mode and check that your game appears in the preview and the audio meters move.
 
+> [!TIP]
+> **Already saving replays in OBS?** Skip straight to [Connect the helper](#connect-the-helper). Otherwise, choose [a new profile](#new-profile) or [your current profile](#current-profile).
+
+<a name="new-profile"></a>
 ### Option A · Create a profile with the wizard
 
 Double-click **`Setup.vbs`** to open the settings window without a terminal. The optional `app/Setup.cmd` launcher closes its terminal after launch. Exporting a profile leaves your existing profiles and scenes alone.
@@ -47,6 +62,7 @@ Double-click **`Setup.vbs`** to open the settings window without a terminal. The
 
 </details>
 
+<a name="current-profile"></a>
 ### Option B · Keep your current OBS profile
 
 Save any footage you want to keep before stopping the buffer. Stop active outputs if OBS has locked the settings.
@@ -104,7 +120,8 @@ Desktop/
 
 The helper keeps the original extension and adds a numeric suffix if the destination already exists. It checks the foreground application when processing the save. Switching windows immediately can affect the result. If it can't identify a game, check `Desktop` inside the recording folder.
 
-**Privacy:** An unfamiliar window's title can become a folder or filename. Check names before sharing clips. Keep local diagnostic logs private.
+> [!IMPORTANT]
+> An unfamiliar window's title can become a folder or filename. Check names before sharing clips. Keep local diagnostic logs private.
 
 ## Customize
 
@@ -114,7 +131,12 @@ Open **`Setup.vbs`** any time. Choose **Notifications** or **Clip storage**, cha
 | :---: | :---: |
 | ![Banner size, duration, sound and test controls](docs/notifications.png) | ![Folder and naming options with an example clip](docs/storage.png) |
 
-Use **Test notification** to preview a banner before saving. To edit settings by hand, open [`app/config.lua`](src/app/config.lua) and keep the existing format.
+Use **Test notification** to preview a banner before saving. The default is **100%** for **5 seconds**. Adjust duration from 1–15 seconds and size from 80–180%.
+
+<details>
+<summary><strong>Advanced settings · app/config.lua</strong></summary>
+
+To edit settings by hand, open [`app/config.lua`](src/app/config.lua) and keep the existing format. Keep this file private if you enter personal paths.
 
 | Option | Default | Effect |
 | --- | --- | --- |
@@ -122,12 +144,14 @@ Use **Test notification** to preview a banner before saving. To edit settings by
 | `triggerSfx` | `true` | Play the sound when OBS reports a save. |
 | `createSubdirectories` | `true` | Sort clips into game folders. |
 | `matchNvidiaFilenames` | `true` | Use game names and timestamps. |
-| `replayRootPath` | `"OBS"` | Follow the OBS recording path. An absolute folder path also works; use forward slashes in Lua. |
+| `replayRootPath` | `[[OBS]]` | Follow the OBS recording path. For a custom path, keep the double brackets and use forward slashes. |
 | `wavPath` | Bundled WAV | Choose a different PCM WAV file. |
+| `durationMs` | `5000` | How long to show the banner, in milliseconds. |
+| `sizePercent` | `100` | Banner size as a percentage of the default. |
 
 For sound and notifications only, set both `createSubdirectories` and `matchNvidiaFilenames` to `false` and leave `replayRootPath` as `"OBS"`.
 
-The default banner is **100%** for **5 seconds**. Adjust duration from 1–15 seconds and size from 80–180%. Keep `app/config.lua` private if you enter personal file paths.
+</details>
 
 ## Troubleshooting
 
@@ -142,8 +166,10 @@ The Lua script launches `replay-toast.vbs`, which runs `replay-worker.ps1` in th
 
 To uninstall, remove the Lua script from **Tools → Scripts**. Previously saved clips stay where they are.
 
-## Project
+## Contributing
 
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license for the code](LICENSE) · [ShareX sound credit and license](licenses/NOTICE.txt)
+Found a bug? [Open an issue](https://github.com/masterus808/obs-replay-helper/issues/new/choose) with your Windows and OBS versions. To contribute a fix, fork the repository, make your changes on a branch in your fork, and open a pull request against `main`.
+
+[Contribution guide](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · [MIT license for the code](LICENSE) · [ShareX sound credit and license](licenses/NOTICE.txt)
 
 An independent community project. OBS Studio and NVIDIA are trademarks of their respective owners.
