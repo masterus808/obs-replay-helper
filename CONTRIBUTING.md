@@ -2,7 +2,7 @@
 
 Fork the project, create a branch, and open a pull request against `main`. Describe the behavior you changed and any compatibility limits. Keep personal profiles, paths, recordings and logs out of commits.
 
-The runnable helper lives in `src/`. Use `Setup.cmd` for the optional Windows wizard. OBS loads `replay-notify.lua` directly; keep the other runtime files beside it. Use a disposable recording folder for testing. A successful save moves the file.
+The runnable helper lives in `src/`. Use `Setup.vbs` for the optional Windows wizard. OBS loads `replay-notify.lua` directly; keep the other runtime files beside it. Use a disposable recording folder for testing. A successful save moves the file. See [image credits](docs/credits.md) for documentation assets.
 
 ## Packaging
 

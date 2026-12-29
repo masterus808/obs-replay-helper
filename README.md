@@ -22,16 +22,21 @@ Extract **OBS-Replay-Helper.zip** to a permanent folder. Keep the files together
 
 ### Option A · Create a profile with the wizard
 
-Double-click **`Setup.cmd`**. The Windows wizard creates a new profile folder for import. It leaves your current profiles and scenes alone. The shortcut presets target OBS Studio 33; on older versions, set **Save Replay** manually.
+Double-click **`Setup.vbs`** to open the graphical wizard without a terminal. `Setup.cmd` also works and closes its terminal after launch. The wizard exports a separate OBS profile and leaves your existing profiles and scenes alone.
 
-| Choose how much to keep | Pick a save hotkey |
-| :---: | :---: |
-| ![Duration presets from 30 seconds to 5 minutes](docs/wizard-0.png) | ![Choose a keyboard shortcut](docs/wizard-1.png) |
-| ![Review the memory limit and export a profile](docs/wizard-2.png) | ![Copy paths and test the sound](docs/wizard-3.png) |
+![Replay Helper setup with duration, memory, shortcut, folder and preview](docs/setup.png)
 
-1. Select **Export profile** and choose a parent folder. For example, the one-minute preset creates `Replay 60s` inside it.
-2. In OBS, choose **Profile → Import** and select that new folder. Then select the imported profile under **Profile**.
-3. Check **Settings → Output → Recording Path** and **Settings → Hotkeys → Save Replay**. Continue to [Connect the helper](#connect-the-helper).
+1. Name the profile, choose the replay length and memory limit, and click the shortcut to record a key combination. Leave the recording folder blank to use the OBS default.
+2. Select **Export profile** and choose a parent folder. This is where the wizard saves the settings for import.
+3. In OBS, choose **Profile → Import** and select the new folder. Then select the imported profile under **Profile**.
+4. Check **Settings → Output → Recording Path** and **Settings → Hotkeys → Save Replay**. The shortcut targets OBS 33. On older versions, assign it manually. Continue to [Connect the helper](#connect-the-helper).
+
+<details>
+<summary>After export: copy the profile and script paths</summary>
+
+![Import instructions and optional Windows startup guide](docs/connect.png)
+
+</details>
 
 ### Option B · Keep your current OBS profile
 
@@ -46,7 +51,7 @@ Save any footage you want to keep before stopping the buffer. Stop active output
 
    <img src="https://storage.ghost.io/c/1f/f4/1ff41619-63d0-4562-aeda-c43118aa7da0/content/images/2026/11/obs-replay-save-hotkey.webp" width="620" alt="OBS Save Replay shortcut set to Ctrl + F12">
 
-   <sub>OBS screenshots: [Ryan Parker, OBS Guides](https://obsguides.com/obs-replay-buffer/). The example duration is adjustable.</sub>
+4. Want OBS ready when you sign in? Follow the [optional startup steps](#start-obs-with-windows).
 
 ### Connect the helper
 
@@ -54,7 +59,28 @@ Save any footage you want to keep before stopping the buffer. Stop active output
 2. In **Controls**, click **Start Replay Buffer** before playing. Wait a few seconds, then press your **Save Replay** shortcut.
 3. Open **File → Show Recordings** and check the game folder. Play the clip to confirm the picture and sound.
 
-> **Tip:** Add `--startreplaybuffer --minimize-to-tray` to the launch arguments of your OBS shortcut to start buffering in the background. OBS can only save footage captured since the buffer started.
+### Start OBS with Windows
+
+Optional for both setup methods. OBS will capture your configured sources in the background each time you sign in.
+
+1. Press <kbd>Win</kbd> + <kbd>R</kbd>, enter `shell:startup`, then press <kbd>Enter</kbd>.
+2. If **OBS Studio** is already there, edit that shortcut. Otherwise, search for OBS Studio in Start, choose **Open file location**, and copy its shortcut into the Startup folder.
+3. Right-click the shortcut in Startup → **Properties → Shortcut**. In **Target**, keep the executable path intact. Add a space after its closing quote and append:
+
+   ```text
+   --startreplaybuffer --minimize-to-tray
+   ```
+
+4. Leave **Start in** unchanged and click **OK**. At the next sign-in, open OBS from the tray. **Stop Replay Buffer** means the buffer is running.
+
+To undo this, remove just the OBS shortcut from `shell:startup`. The wizard also offers **Start OBS with Windows?** after export, with a button to copy the flags.
+
+<details>
+<summary>Show the startup guide</summary>
+
+![Optional startup instructions and Copy launch flags button](docs/startup.png)
+
+</details>
 
 ## Where clips go
 

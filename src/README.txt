@@ -2,11 +2,16 @@ OBS Replay Helper | Windows 10/11, 64-bit OBS Studio
 
 Setup
 1. Extract the entire folder somewhere permanent. Keep the files together.
-2. Run Setup.cmd to create a separate profile for import into OBS, or use your
+2. Run Setup.vbs to create a separate profile for import into OBS, or use your
    current profile: open Settings > Output. Check your recording path and enable Replay
    Buffer. Under Settings > Hotkeys, assign a key to Save Replay.
 3. Open Tools > Scripts, click + and select replay-notify.lua.
 4. Start Replay Buffer, wait a few seconds, then press your Save Replay key.
+
+Optional: press Win + R and enter shell:startup. Copy the OBS Studio shortcut
+there or edit the existing one. In Properties > Target, append a space and:
+--startreplaybuffer --minimize-to-tray
+This starts buffering in the background at sign-in.
 
 The helper plays a sound and moves each new replay into a game subfolder
 inside your OBS recording folder. It renames clips using the game and time,

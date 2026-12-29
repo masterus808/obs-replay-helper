@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "src/README.txt",
     "src/Setup.cmd",
+    "src/Setup.vbs",
+    "src/Setup.xaml",
     "src/ReplaySetup.cs",
     "src/replay-notify.lua",
     "src/replay-toast.vbs",
@@ -63,7 +65,7 @@ def build(output: Path) -> str:
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     notes = f"""Download **OBS-Replay-Helper.zip** under Assets and extract the entire folder.
 
-1. Run **Setup.cmd** to prepare a new replay profile, or configure Replay Buffer in OBS.
+1. Run **Setup.vbs** to prepare a new replay profile, or configure Replay Buffer in OBS.
 2. In OBS, open **Tools > Scripts**, click **+**, and select `replay-notify.lua`.
 3. Click **Start Replay Buffer** before playing.
 
