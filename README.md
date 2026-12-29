@@ -27,6 +27,11 @@ Press your save hotkey. Hear the chime, see the game name, and find the clip in 
 
 OBS handles capture. The helper runs locally without NVIDIA software, a WebSocket connection, or an account.
 
+> [!WARNING]
+> **Use at your own risk.** We cannot guarantee compatibility with any game or anti-cheat system. Before using the helper, check the rules of your game, platform, and tournament. Back up important recordings.
+>
+> OBS Replay Helper is provided “as is,” without warranty. To the fullest extent permitted by applicable law, the developer and contributors disclaim liability for any loss or damage arising from its use, including anti-cheat bans, account suspensions, lost or corrupted recordings, and system damage. See the [MIT license](LICENSE).
+
 ## Setup
 
 Extract [**OBS-Replay-Helper.zip**](https://github.com/masterus808/obs-replay-helper/releases/latest/download/OBS-Replay-Helper.zip) to a permanent folder. Keep the files together. Open OBS in normal mode and check that your game appears in the preview and the audio meters move.
