@@ -22,7 +22,7 @@ Extract **OBS-Replay-Helper.zip** to a permanent folder. Keep the files together
 
 ### Option A · Create a profile with the wizard
 
-Double-click **`Setup.vbs`** to open the graphical wizard without a terminal. `Setup.cmd` also works and closes its terminal after launch. The wizard exports a separate OBS profile and leaves your existing profiles and scenes alone.
+Double-click **`Setup.vbs`** to open the settings window without a terminal. The optional `app/Setup.cmd` launcher closes its terminal after launch. Exporting a profile leaves your existing profiles and scenes alone.
 
 ![Replay Helper setup with duration, memory, shortcut, folder and preview](docs/setup.png)
 
@@ -64,14 +64,14 @@ Save any footage you want to keep before stopping the buffer. Stop active output
 Optional for both setup methods. OBS will capture your configured sources in the background each time you sign in.
 
 1. Press <kbd>Win</kbd> + <kbd>R</kbd>, enter `shell:startup`, then press <kbd>Enter</kbd>.
-2. If **OBS Studio** is already there, edit that shortcut. Otherwise, search for OBS Studio in Start, choose **Open file location**, and copy its shortcut into the Startup folder.
-3. Right-click the shortcut in Startup → **Properties → Shortcut**. In **Target**, keep the executable path intact. Add a space after its closing quote and append:
+2. **New shortcut:** In `Setup.vbs` open **Startup → Prepare shortcut**. Choose your local `obs64.exe`, verify the path, and confirm. Return to the Startup folder and press <kbd>Ctrl</kbd> + <kbd>V</kbd>. Both flags are already included. Skip to step 4.
+3. **Existing shortcut:** Right-click OBS Studio → **Properties → Shortcut**. In **Target**, keep the executable path intact. Add a space after its closing quote and append:
 
    ```text
    --startreplaybuffer --minimize-to-tray
    ```
 
-4. Leave **Start in** unchanged and click **OK**. At the next sign-in, open OBS from the tray. **Stop Replay Buffer** means the buffer is running.
+4. If editing a shortcut, leave **Start in** unchanged and click **OK**. At the next sign-in, open OBS from the tray. **Stop Replay Buffer** means the buffer is running.
 
 To undo this, remove just the OBS shortcut from `shell:startup`. The wizard also offers **Start OBS with Windows?** after export, with a button to copy the flags.
 
@@ -99,7 +99,13 @@ The helper keeps the original extension and adds a numeric suffix if the destina
 
 ## Customize
 
-Edit `CONFIG` near the top of [`replay-notify.lua`](src/replay-notify.lua), save, and reload the script in **Tools → Scripts**.
+Open **`Setup.vbs`** any time. Choose **Notifications** or **Clip storage**, change your settings, and click **Save changes**. The next replay picks them up without restarting OBS or exporting another profile.
+
+| Notifications | Clip storage |
+| :---: | :---: |
+| ![Banner size, duration, sound and test controls](docs/notifications.png) | ![Folder and naming options with an example clip](docs/storage.png) |
+
+Use **Test notification** to preview a banner before saving. To edit settings by hand, open [`app/config.lua`](src/app/config.lua) and keep the existing format.
 
 | Option | Default | Effect |
 | --- | --- | --- |
@@ -112,7 +118,7 @@ Edit `CONFIG` near the top of [`replay-notify.lua`](src/replay-notify.lua), save
 
 For sound and notifications only, set both `createSubdirectories` and `matchNvidiaFilenames` to `false` and leave `replayRootPath` as `"OBS"`.
 
-The banner's `DurationMs` and `SizeMultiplier` are in [`ReplayOverlay.cs`](src/ReplayOverlay.cs). Changes apply on the next save.
+The settings window accepts banner durations of 1–15 seconds and sizes of 80–180%. Keep `app/config.lua` private if you enter personal file paths.
 
 ## Troubleshooting
 

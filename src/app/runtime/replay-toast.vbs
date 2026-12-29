@@ -24,6 +24,8 @@ If args.Count >= 3 Then
     env("OBS_CREATE_SUBDIRECTORIES") = createSubdirectories
     env("OBS_NVIDIA_STYLE_NAMES") = nvidiaStyleNames
     env("OBS_REPLAY_TIMESTAMP") = replayTimestamp
+    If args.Count > 6 Then env("OBS_REPLAY_DURATION") = args(6)
+    If args.Count > 7 Then env("OBS_REPLAY_SIZE") = args(7)
     env("OBS_REPLAY_HELPER") = workerPath
 Else
     WScript.Quit 1

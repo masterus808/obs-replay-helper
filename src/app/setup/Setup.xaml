@@ -1,0 +1,294 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="OBS Replay Helper"
+ Width="956" Height="662" WindowStartupLocation="CenterScreen" Background="#FFFFFF"
+ FontFamily="Segoe UI" Foreground="#18181B" FontSize="14" TextOptions.TextFormattingMode="Display"
+ UseLayoutRounding="True">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Line" Color="#E4E4E7"/>
+  <SolidColorBrush x:Key="Ink" Color="#18181B"/>
+  <Style TargetType="TextBlock" x:Key="Description">
+   <Setter Property="Foreground" Value="#64646E"/><Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="LineHeight" Value="21"/><Setter Property="Margin" Value="0,4,0,0"/>
+  </Style>
+  <Style TargetType="TextBlock" x:Key="Title">
+   <Setter Property="FontSize" Value="26"/><Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style TargetType="TextBlock" x:Key="Label">
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,8"/>
+  </Style>
+  <Style TargetType="Border" x:Key="Card">
+   <Setter Property="CornerRadius" Value="11"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="20,17"/>
+  </Style>
+  <Style TargetType="Separator">
+   <Setter Property="Margin" Value="0,17"/><Setter Property="Height" Value="1"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Separator"><Border Background="{StaticResource Line}"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Padding" Value="15,8"/>
+   <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#DADAE0"/>
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="Button">
+     <Border Name="B" Background="{TemplateBinding Background}" CornerRadius="7" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}">
+      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#86868E"/><Setter TargetName="B" Property="Opacity" Value=".85"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#16A34A"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value=".6"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value=".45"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Button" x:Key="Primary" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="{StaticResource Ink}"/><Setter Property="BorderBrush" Value="{StaticResource Ink}"/>
+   <Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="19,10"/>
+  </Style>
+  <Style TargetType="Button" x:Key="Nav" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#505059"/>
+   <Setter Property="Margin" Value="0,2"/><Setter Property="Height" Value="42"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="Button">
+     <Border Name="N" CornerRadius="7" Background="{TemplateBinding Background}">
+      <StackPanel Orientation="Horizontal" Margin="14,0" VerticalAlignment="Center">
+       <TextBlock Text="{TemplateBinding Tag}" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,13,0"/>
+       <ContentPresenter/>
+      </StackPanel>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="N" Property="Background" Value="#EAEAEF"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="N" Property="Background" Value="#E4E4E8"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="CheckBox">
+     <Border Name="Track" Background="#D4D4D8" Width="42" Height="24" CornerRadius="12" Padding="3">
+      <Ellipse Name="Thumb" Fill="White" Width="18" HorizontalAlignment="Left"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="#18181B"/><Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="Effect"><Setter.Value><DropShadowEffect BlurRadius="6" ShadowDepth="0" Color="#71717A"/></Setter.Value></Setter></Trigger>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Track" Property="Opacity" Value=".8"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Height" Value="39"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="TextBox">
+     <Border Name="F" CornerRadius="7" Background="White" BorderBrush="#DADAE0" BorderThickness="1" Padding="11,0">
+      <ScrollViewer Name="PART_ContentHost" VerticalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="F" Property="BorderBrush" Value="#52525B"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Viewbox>
+  <Grid Width="936" Height="614" Background="White">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="226"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Border Background="#FAFAFB" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+    <DockPanel Margin="15,26,15,20">
+     <StackPanel DockPanel.Dock="Top">
+      <StackPanel Orientation="Horizontal" Margin="9,0,0,35">
+       <Border Width="38" Height="38" Background="#18181B" CornerRadius="10">
+        <Path Data="M 4,12 A 10,10 0 1 1 7,20 M 4,5 L 4,12 11,12 M 11,15 L 14,18 20,11" Stroke="#AEF388" StrokeThickness="2.3" StrokeLineJoin="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+       </Border>
+       <StackPanel Margin="11,-2,0,0">
+        <TextBlock Text="Replay Helper" FontSize="17" FontWeight="SemiBold"/>
+        <TextBlock Text="OBS Studio" Foreground="#71717A" FontSize="13"/>
+       </StackPanel>
+      </StackPanel>
+      <TextBlock Text="Settings" Foreground="#71717A" Margin="14,0,0,9" FontSize="12" FontWeight="SemiBold"/>
+      <Button Name="ProfileTab" Style="{StaticResource Nav}" Tag="&#xE916;" Content="Replay buffer"/>
+      <Button Name="NotifyTab" Style="{StaticResource Nav}" Tag="&#xEA8F;" Content="Notifications"/>
+      <Button Name="ClipsTab" Style="{StaticResource Nav}" Tag="&#xE8B7;" Content="Clip storage"/>
+      <Button Name="BootTab" Style="{StaticResource Nav}" Tag="&#xE7E8;" Content="Startup"/>
+      <Separator/>
+      <Button Name="ConnectTab" Style="{StaticResource Nav}" Tag="&#xE71B;" Content="Connect to OBS"/>
+     </StackPanel>
+     <StackPanel VerticalAlignment="Bottom" Margin="12,0">
+      <TextBlock Text="Saved locally" FontWeight="SemiBold" FontSize="13"/>
+      <TextBlock Text="No account required" FontSize="12" Foreground="#71717A" Margin="0,3"/>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+   <Grid Grid.Column="1" Margin="39,28,39,22">
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="66"/></Grid.RowDefinitions>
+    <StackPanel Name="ProfilePage">
+     <TextBlock Text="Replay buffer" Style="{StaticResource Title}"/>
+     <TextBlock Text="Create a separate OBS profile. Your existing scenes and profiles stay intact." Style="{StaticResource Description}"/>
+     <Border Style="{StaticResource Card}" Margin="0,21,0,0">
+      <StackPanel>
+       <TextBlock Text="Profile name" Style="{StaticResource Label}"/>
+       <TextBox Name="Profile" Text="Game highlights" MaxLength="50" AutomationProperties.Name="Profile name"/>
+       <Grid Margin="0,16,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <StackPanel>
+         <TextBlock Style="{StaticResource Label}" Text="Replay length"/>
+         <Grid><TextBox Name="Seconds" Text="60" MaxLength="5" AutomationProperties.Name="Seconds"/>
+          <TextBlock Text="seconds" IsHitTestVisible="False" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#71717A" Margin="12,0"/>
+         </Grid>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+         <TextBlock Style="{StaticResource Label}" Text="Memory limit"/>
+         <Grid><TextBox Name="Memory" Text="512" MaxLength="5" AutomationProperties.Name="Memory in MB"/>
+          <TextBlock Text="MB" IsHitTestVisible="False" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#71717A" Margin="12,0"/>
+         </Grid>
+        </StackPanel>
+       </Grid>
+       <TextBlock Name="Preview" Style="{StaticResource Description}" FontSize="13"/>
+       <Separator/>
+       <DockPanel>
+        <Button Name="Shortcut" DockPanel.Dock="Right" MinWidth="125" Content="Ctrl + F12" VerticalAlignment="Center"/>
+        <StackPanel><TextBlock Text="Save replay" FontWeight="SemiBold"/>
+         <TextBlock Style="{StaticResource Description}" Text="Click the shortcut, then press your preferred keys." FontSize="13"/>
+        </StackPanel>
+       </DockPanel>
+       <Separator/>
+       <TextBlock Text="Recording folder" Style="{StaticResource Label}"/>
+       <DockPanel><Button DockPanel.Dock="Right" Name="Browse" Content="Browse" Margin="8,0,0,0"/>
+        <Grid><TextBox Name="Folder" AutomationProperties.Name="Recording folder"/>
+         <TextBlock Name="Placeholder" Text="Use OBS default" Foreground="#71717A" VerticalAlignment="Center" IsHitTestVisible="False" Margin="12,0"/>
+        </Grid>
+       </DockPanel>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+    <StackPanel Name="NotifyPage" Visibility="Collapsed">
+     <TextBlock Text="Notifications" Style="{StaticResource Title}"/>
+     <TextBlock Text="Choose what happens when OBS saves a replay." Style="{StaticResource Description}"/>
+     <Border Margin="0,19,0,16" Height="108" CornerRadius="11">
+      <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+       <GradientStop Color="#DEE6FB"/><GradientStop Color="#EAE2F6" Offset=".55"/><GradientStop Color="#FDE3D7" Offset="1"/>
+      </LinearGradientBrush></Border.Background>
+      <Grid>
+       <Border Background="#181B20" CornerRadius="12" Width="249" Height="68" HorizontalAlignment="Left" Margin="25,0">
+        <Grid>
+         <Ellipse Fill="#293C2C" Width="37" Height="37" HorizontalAlignment="Left" Margin="15,0"/>
+         <Path Data="M 4,12 A 10,10 0 1 1 7,20 M 4,5 L 4,12 11,12 M 11,15 L 14,18 20,11" Stroke="#ABF282" StrokeThickness="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="22,0"/>
+         <StackPanel Margin="64,11,0,0"><TextBlock Text="Replay saved" Foreground="White" FontSize="15" FontWeight="SemiBold"/>
+          <TextBlock Text="Counter-Strike 2" Foreground="#B6BFCA" FontSize="13"/>
+         </StackPanel>
+         <Border Background="#ABF282" Height="2" VerticalAlignment="Bottom" Margin="15,0,82,6"/>
+        </Grid>
+       </Border>
+       <Button Name="Test" Content="Test notification" Margin="22,0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      </Grid>
+     </Border>
+     <Border Style="{StaticResource Card}">
+      <StackPanel>
+       <DockPanel><CheckBox DockPanel.Dock="Right" Name="Banner" AutomationProperties.Name="Show banner"/>
+        <TextBlock Text="Show a replay saved banner" FontWeight="SemiBold" VerticalAlignment="Center"/>
+       </DockPanel>
+       <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+        <TextBlock Text="Duration" VerticalAlignment="Center"/><TextBox Name="Duration" Width="64" Margin="12,0,8,0" MaxLength="2" AutomationProperties.Name="Banner duration"/>
+        <TextBlock Text="seconds" VerticalAlignment="Center" Foreground="#71717A"/>
+        <TextBlock Text="Size" VerticalAlignment="Center" Margin="70,0,0,0"/><TextBox Name="Scale" Width="70" Margin="12,0,8,0" MaxLength="3" AutomationProperties.Name="Banner size"/>
+        <TextBlock Text="%" VerticalAlignment="Center" Foreground="#71717A"/>
+       </StackPanel>
+       <Separator/>
+       <DockPanel><CheckBox DockPanel.Dock="Right" Name="Chime" AutomationProperties.Name="Play sound"/><TextBlock FontWeight="SemiBold" Text="Play a confirmation sound" VerticalAlignment="Center"/></DockPanel>
+       <DockPanel Margin="0,14,0,0">
+        <Button Name="Sound" DockPanel.Dock="Right" Content="Play" Margin="6,0,0,0"/>
+        <Button Name="PickSound" DockPanel.Dock="Right" Content="Choose WAV" Margin="6,0,0,0"/>
+        <TextBox Name="Wave" AutomationProperties.Name="Sound file"/>
+       </DockPanel>
+       <TextBlock Text="Clear the file path to restore the bundled sound." Style="{StaticResource Description}" FontSize="13"/>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+    <StackPanel Name="ClipsPage" Visibility="Collapsed">
+     <TextBlock Text="Clip storage" Style="{StaticResource Title}"/>
+     <TextBlock Text="Organize new clips after OBS saves them. Existing files are left alone." Style="{StaticResource Description}"/>
+     <Border Style="{StaticResource Card}" Margin="0,22,0,0">
+      <StackPanel>
+       <TextBlock Style="{StaticResource Label}" Text="Destination folder"/>
+       <DockPanel><Button Name="PickRoot" Content="Browse" DockPanel.Dock="Right" Margin="8,0,0,0"/><TextBox Name="Root" AutomationProperties.Name="Clip destination"/></DockPanel>
+       <TextBlock Text="Use OBS or leave blank to follow the recording folder." Style="{StaticResource Description}" FontSize="13"/>
+       <Separator/>
+       <DockPanel>
+        <CheckBox Name="Folders" DockPanel.Dock="Right" AutomationProperties.Name="Game folders"/>
+        <StackPanel><TextBlock Text="Group clips by game" FontWeight="SemiBold"/>
+         <TextBlock Text="Unidentified games go into the Desktop subfolder." Style="{StaticResource Description}"/>
+        </StackPanel>
+       </DockPanel>
+       <Separator/>
+       <DockPanel>
+        <CheckBox Name="Names" DockPanel.Dock="Right" AutomationProperties.Name="Timestamped names"/>
+        <StackPanel><TextBlock Text="Use game names and timestamps" FontWeight="SemiBold"/>
+         <TextBlock Text="Turn this off to keep the filenames generated by OBS." Style="{StaticResource Description}"/>
+        </StackPanel>
+       </DockPanel>
+      </StackPanel>
+     </Border>
+     <TextBlock Text="Example clip" Style="{StaticResource Label}" Margin="0,23,0,8"/>
+     <Border Background="#F4F4F5" Padding="14" CornerRadius="7"><TextBlock Name="Example" FontFamily="Consolas" FontSize="13" TextTrimming="CharacterEllipsis"/></Border>
+    </StackPanel>
+    <StackPanel Name="BootPage" Visibility="Collapsed">
+     <TextBlock Text="Startup" Style="{StaticResource Title}"/>
+     <TextBlock Text="Start buffering when you sign in to Windows." Style="{StaticResource Description}"/>
+     <Border Style="{StaticResource Card}" Margin="0,22,0,0">
+      <StackPanel>
+       <DockPanel>
+        <Button Name="Prepare" DockPanel.Dock="Right" Content="Prepare shortcut" VerticalAlignment="Center" Margin="16,0,0,0"/>
+        <StackPanel>
+         <TextBlock Text="New shortcut" FontWeight="SemiBold" FontSize="16"/>
+         <TextBlock Style="{StaticResource Description}" Text="Choose obs64.exe and confirm. Setup copies a shortcut with both launch flags to your clipboard."/>
+        </StackPanel>
+       </DockPanel>
+       <Separator/>
+       <TextBlock Text="Paste into Startup" FontWeight="SemiBold"/>
+       <TextBlock Style="{StaticResource Description}" Text="Press Win + R, type shell:startup and press Enter. Use Ctrl + V to paste. If OBS is already there, edit that shortcut instead."/>
+       <Separator/>
+       <TextBlock Text="Already have a shortcut?" FontWeight="SemiBold"/>
+       <TextBlock Style="{StaticResource Description}" Text="Open Properties. In Target, add a space after the closing quote, paste the flags and click OK."/>
+       <DockPanel Margin="0,16,0,0"><Button Name="CopyFlags" Content="Copy flags" DockPanel.Dock="Right"/><TextBlock FontFamily="Consolas" VerticalAlignment="Center" Text="--startreplaybuffer --minimize-to-tray"/></DockPanel>
+      </StackPanel>
+     </Border>
+     <TextBlock Style="{StaticResource Description}" Margin="0,16,0,0" Text="After sign-in OBS will buffer video and audio in the background. Remove the OBS shortcut from Startup to turn this off."/>
+    </StackPanel>
+    <StackPanel Name="ConnectPage" Visibility="Collapsed">
+     <TextBlock Text="Connect to OBS" Style="{StaticResource Title}"/>
+     <TextBlock Text="Keep the extracted folder in a permanent location before linking the script." Style="{StaticResource Description}"/>
+     <Border Style="{StaticResource Card}" Margin="0,22,0,0">
+      <StackPanel>
+       <DockPanel>
+        <Button Name="CopyProfile" Content="Copy folder" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="20,0,0,0"/>
+        <StackPanel><TextBlock Text="1. Select your profile" FontWeight="SemiBold" FontSize="16"/>
+         <TextBlock Name="Instructions" Style="{StaticResource Description}" Text="Use your current profile, or export one from Replay buffer and import its folder in Profile > Import."/>
+        </StackPanel>
+       </DockPanel>
+       <Separator/>
+       <DockPanel>
+        <Button Name="CopyLua" Content="Copy path" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="20,0,0,0"/>
+        <StackPanel><TextBlock Text="2. Add the Lua script" FontWeight="SemiBold" FontSize="16"/>
+         <TextBlock Style="{StaticResource Description}" Text="In Tools > Scripts, click + and select replay-notify.lua. You only need to add the script once per scene collection."/>
+        </StackPanel>
+       </DockPanel>
+       <Separator/>
+       <TextBlock Text="3. Save your first clip" FontWeight="SemiBold" FontSize="16"/>
+       <TextBlock Name="Verify" Style="{StaticResource Description}" Text="Check your sources and audio. Click Start Replay Buffer and press your Save Replay hotkey after a few seconds."/>
+      </StackPanel>
+     </Border>
+     <Button Name="Startup" Content="Start OBS with Windows?" HorizontalAlignment="Left" Margin="0,20,0,0"/>
+    </StackPanel>
+    <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}">
+     <DockPanel Margin="0,14,0,0">
+      <Button Name="Export" Style="{StaticResource Primary}" DockPanel.Dock="Right" Content="Export profile..." VerticalAlignment="Center"/>
+      <TextBlock Name="Hint" Style="{StaticResource Description}" FontSize="13" VerticalAlignment="Center" Margin="0,0,18,0"/>
+     </DockPanel>
+    </Border>
+   </Grid>
+  </Grid>
+ </Viewbox>
+</Window>

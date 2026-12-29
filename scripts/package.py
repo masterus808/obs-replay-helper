@@ -9,15 +9,16 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "src/README.txt",
-    "src/Setup.cmd",
     "src/Setup.vbs",
-    "src/Setup.xaml",
-    "src/ReplaySetup.cs",
+    "src/app/Setup.cmd",
+    "src/app/setup/Setup.xaml",
+    "src/app/setup/ReplaySetup.cs",
+    "src/app/config.lua",
     "src/replay-notify.lua",
-    "src/replay-toast.vbs",
-    "src/replay-worker.ps1",
-    "src/ReplayOverlay.cs",
-    "src/TaskCompletedSound.wav",
+    "src/app/runtime/replay-toast.vbs",
+    "src/app/runtime/replay-worker.ps1",
+    "src/app/runtime/ReplayOverlay.cs",
+    "src/app/assets/TaskCompletedSound.wav",
     "licenses/NOTICE.txt",
     "licenses/ShareX-GPL-3.0.txt",
     "LICENSE",
@@ -49,7 +50,8 @@ def build(output: Path) -> str:
             data = text.replace("\r\n", "\n").replace("\n", "\r\n").encode()
         elif not name.startswith("licenses/ShareX-"):
             data = data.replace(b"\r\n", b"\n")
-        payload["OBS Replay Helper/" + name.removeprefix("src/")] = data
+        relative = name[4:] if name.startswith("src/") else "app/" + name
+        payload["OBS Replay Helper/" + relative] = data
 
     with ZipFile(archive, "x") as package:
         for name, data in payload.items():

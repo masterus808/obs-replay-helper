@@ -29,8 +29,13 @@ public sealed class ReplayOverlay : Form
     readonly float scale;
     readonly int cardWidth;
     const int PaddingPx = 14;
-    const float SizeMultiplier = 1.16f;
-    const double DurationMs = 5000;
+    readonly float SizeMultiplier = Setting("OBS_REPLAY_SIZE", 116, 80, 180) / 100f;
+    readonly double DurationMs = Setting("OBS_REPLAY_DURATION", 5000, 1000, 15000);
+    static int Setting(string key, int fallback, int min, int max) {
+        int value;
+        if (!int.TryParse(Environment.GetEnvironmentVariable(key), out value)) return fallback;
+        return Math.Max(min, Math.Min(max, value));
+    }
     const double FadeMs = 240;
     IntPtr dc;
     Bitmap card;
@@ -45,7 +50,9 @@ public sealed class ReplayOverlay : Form
         }
     }
 
-    ReplayOverlay(string text, bool ok, IntPtr foreground) {
+    ReplayOverlay(string text, bool ok, IntPtr foreground, int duration = 0, int percent = 0) {
+        if (duration > 0) DurationMs = duration;
+        if (percent > 0) SizeMultiplier = percent / 100f;
         detail = text;
         success = ok;
         accent = ok ? Color.FromArgb(157, 238, 103) : Color.FromArgb(255, 191, 95);
@@ -186,5 +193,10 @@ public sealed class ReplayOverlay : Form
         } finally {
             if (old != IntPtr.Zero) SetThreadDpiAwarenessContext(old);
         }
+    }
+
+    public static void Preview(int duration, int percent) {
+        using (var form = new ReplayOverlay("Test notification", true, GetForegroundWindow(), duration, percent))
+            Application.Run(form);
     }
 }
