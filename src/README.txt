@@ -1,8 +1,9 @@
 OBS Replay Helper | Windows 10/11, 64-bit OBS Studio
 
 Setup
-1. Extract the entire folder somewhere permanent. Keep all six files together.
-2. In OBS, open Settings > Output. Check your recording path and enable Replay
+1. Extract the entire folder somewhere permanent. Keep the files together.
+2. Run Setup.cmd to create a separate profile for import into OBS, or use your
+   current profile: open Settings > Output. Check your recording path and enable Replay
    Buffer. Under Settings > Hotkeys, assign a key to Save Replay.
 3. Open Tools > Scripts, click + and select replay-notify.lua.
 4. Start Replay Buffer, wait a few seconds, then press your Save Replay key.
@@ -22,12 +23,12 @@ Edit CONFIG near the top of replay-notify.lua, then reload it in Tools > Scripts
   original OBS folder and filenames.
 - Leave replayRootPath as "OBS" to follow the recording folder automatically.
 - To use a different WAV sound, replace TaskCompletedSound.wav with a PCM WAV.
-  Included sound: ShareX, TaskCompletedSound.wav (github.com/ShareX/ShareX).
+  Included sound: ShareX, TaskCompletedSound.wav (see licenses/NOTICE.txt).
 
 Troubleshooting
 OBS must run in normal mode. The helper uses Windows Script Host (VBScript),
 Windows PowerShell and .NET Windows Forms. No downloads or WebSocket needed.
 If only the sound works, check whether Windows permits these scripts to run.
-Diagnostic logs can include local paths and window titles. Keep them private:
+Keep diagnostic logs private:
 %LOCALAPPDATA%\OBS Replay Helper\replay-notify.log
 To stop the helper, remove replay-notify.lua from Tools > Scripts.

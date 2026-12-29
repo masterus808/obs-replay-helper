@@ -1,5 +1,7 @@
 * text=auto
 *.wav binary
 *.png binary
+licenses/ShareX-GPL-3.0.txt -text
 *.ps1 text eol=crlf
 *.vbs text eol=crlf
+*.cmd text eol=crlf

@@ -10,3 +10,9 @@ Thumbs.db
 Desktop.ini
 .vs/
 .vscode/
+dist/
+__pycache__/
+.env
+.env.*
+*.pem
+*.key
