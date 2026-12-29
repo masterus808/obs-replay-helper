@@ -10,7 +10,7 @@ local function settings()
 		triggerSfx = true, triggerNotification = true,
 		createSubdirectories = true, matchNvidiaFilenames = true,
 		replayRootPath = "OBS", wavPath = "TaskCompletedSound.wav",
-		durationMs = 5000, sizePercent = 116,
+		durationMs = 5000, sizePercent = 100,
 	}
 	local file = io.open(script_dir .. "app/config.lua", "r")
 	if file then

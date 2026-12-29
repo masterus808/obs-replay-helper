@@ -6,5 +6,5 @@ return {
     replayRootPath = [[OBS]],
     wavPath = [[TaskCompletedSound.wav]],
     durationMs = 5000,
-    sizePercent = 116,
+    sizePercent = 100,
 }

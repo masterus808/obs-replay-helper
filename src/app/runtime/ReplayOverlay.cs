@@ -30,7 +30,7 @@ public sealed class ReplayOverlay : Form
     readonly float scale;
     readonly int cardWidth;
     const int PaddingPx = 14;
-    readonly float SizeMultiplier = Setting("OBS_REPLAY_SIZE", 116, 80, 180) / 100f;
+    readonly float SizeMultiplier = Setting("OBS_REPLAY_SIZE", 100, 80, 180) / 100f;
     readonly double DurationMs = Setting("OBS_REPLAY_DURATION", 5000, 1000, 15000);
     static int Setting(string key, int fallback, int min, int max) {
         int value;
