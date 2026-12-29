@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a problem with setup, saving or notifications.
+body:
+  - type: markdown
+    attributes:
+      value: Remove personal paths and window titles. For security reports, see SECURITY.md.
+  - type: input
+    id: versions
+    attributes:
+      label: Windows, OBS Studio and helper versions
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what did you expect?
+      description: Mention whether OBS saved the file, the sound played and the banner appeared.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Include output mode, display mode and the steps leading up to the problem.

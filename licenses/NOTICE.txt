@@ -1,0 +1,11 @@
+OBS Replay Helper code and documentation: MIT (see LICENSE).
+
+TaskCompletedSound.wav is an unmodified audio resource from ShareX.
+Credit: ShareX Team and contributors.
+Source: https://github.com/ShareX/ShareX/blob/develop/ShareX/Resources/TaskCompletedSound.wav
+Git blob: e19a75e905fb4a7d9d5bd8938ec9619de509222c
+
+The MIT license does not cover this sound. The upstream project distributes
+its resources with the GNU General Public License, version 3. The original
+editable WAV is included along with ShareX-GPL-3.0.txt from:
+https://github.com/ShareX/ShareX/blob/develop/LICENSE.txt

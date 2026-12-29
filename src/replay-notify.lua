@@ -4,15 +4,34 @@ obs = obslua
 local script_dir = script_path()
 if not string.match(script_dir, "[/\\]$") then script_dir = script_dir .. "/" end
 
--- User configuration: edit these values as needed.
-local CONFIG = {
-	triggerSfx = true,
-	triggerNotification = true,
-	createSubdirectories = true,
-	matchNvidiaFilenames = true,
-	replayRootPath = "OBS", -- use the saved replay's parent folder
-	wavPath = script_dir .. "TaskCompletedSound.wav",
-}
+-- Read the settings as data, without executing user-editable Lua.
+local function settings()
+	local config = {
+		triggerSfx = true, triggerNotification = true,
+		createSubdirectories = true, matchNvidiaFilenames = true,
+		replayRootPath = "OBS", wavPath = "TaskCompletedSound.wav",
+		durationMs = 5000, sizePercent = 116,
+	}
+	local file = io.open(script_dir .. "app/config.lua", "r")
+	if file then
+		for line in file:lines() do
+			local key, value = line:match("^%s*(%w+)%s*=%s*(.-),%s*$")
+			if key and config[key] ~= nil then
+				if type(config[key]) == "boolean" and (value == "true" or value == "false") then
+					config[key] = value == "true"
+				elseif type(config[key]) == "number" and value:match("^%d+$") then
+					config[key] = tonumber(value)
+				elseif type(config[key]) == "string" then
+					local path = value:match('^%[%[([^"]+)%]%]$')
+					if path then config[key] = path end
+				end
+			end
+		end
+		file:close()
+	end
+	if config.wavPath == "TaskCompletedSound.wav" then config.wavPath = script_dir .. "app/assets/" .. config.wavPath end
+	return config
+end
 
 local ffi = require("ffi")
 ffi.cdef[[
@@ -33,7 +52,7 @@ local kernel32 = ffi.load("kernel32")
 local SND_ASYNC = 0x0001
 local SND_NODEFAULT = 0x0002
 local SND_FILENAME = 0x00020000
-local toast_path = string.gsub(script_dir .. "replay-toast.vbs", "/", "\\")
+local toast_path = string.gsub(script_dir .. "app/runtime/replay-toast.vbs", "/", "\\")
 
 local function to_wide(value)
 	local length = kernel32.MultiByteToWideChar(65001, 0, value, #value, nil, 0)
@@ -43,17 +62,10 @@ local function to_wide(value)
 	return buffer
 end
 
-local sound_wide = to_wide(string.gsub(CONFIG.wavPath, "/", "\\"))
 local function quote_arg(value) return '"' .. value .. '"' end
 
 local function launch_helper(parameters)
 	shell32.ShellExecuteW(nil, to_wide("open"), to_wide("wscript.exe"), to_wide(parameters), nil, 0)
-end
-
-local function wav_exists()
-	local file = io.open(CONFIG.wavPath, "rb")
-	if file then file:close(); return true end
-	return false
 end
 
 local function nvidia_style_timestamp()
@@ -68,13 +80,11 @@ end
 local function on_event(event)
 	if event ~= obs.OBS_FRONTEND_EVENT_REPLAY_BUFFER_SAVED then return end
 	local replay_path = obs.obs_frontend_get_last_replay()
+	local CONFIG = settings()
 	if CONFIG.triggerSfx then
-		if wav_exists() then
-			local ok = winmm.PlaySoundW(sound_wide, nil, SND_FILENAME + SND_ASYNC + SND_NODEFAULT)
-			if ok == 0 then obs.script_log(obs.LOG_WARNING, "Windows could not play the configured WAV file.") end
-		else
-			obs.script_log(obs.LOG_WARNING, "Configured WAV is missing; check wavPath.")
-		end
+		local sound = to_wide((string.gsub(CONFIG.wavPath, "/", "\\")))
+		local ok = winmm.PlaySoundW(sound, nil, SND_FILENAME + SND_ASYNC + SND_NODEFAULT)
+		if ok == 0 then obs.script_log(obs.LOG_WARNING, "Windows could not play the configured WAV file.") end
 	end
 	-- Routing always runs; the notification itself is controlled independently.
 	local args = quote_arg(toast_path)
@@ -84,6 +94,7 @@ local function on_event(event)
 	args = args .. " " .. tostring(CONFIG.createSubdirectories)
 	args = args .. " " .. tostring(CONFIG.matchNvidiaFilenames)
 	args = args .. " " .. quote_arg(nvidia_style_timestamp())
+	args = args .. " " .. tostring(CONFIG.durationMs) .. " " .. tostring(CONFIG.sizePercent)
 	launch_helper(args)
 end
 

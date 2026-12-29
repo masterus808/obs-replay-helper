@@ -132,7 +132,7 @@ if ($createSubdirectories -or $nvidiaStyleNames) {
             $gameFolder = $runningFolders[0]
             $processName = 'running:' + (($runningMatches | Select-Object -ExpandProperty Process -Unique) -join ',')
         } elseif ($runningFolders.Count -gt 1) {
-            Write-HelperLog "ambiguous-windows='$($runningFolders -join ',')'; using Desktop"
+            Write-HelperLog 'Multiple candidate windows; using Desktop'
         }
     }
 
@@ -184,9 +184,9 @@ if ($createSubdirectories -or $nvidiaStyleNames) {
     }
 
     $routed = $true
-    Write-HelperLog "saved='$savedPath' root='$root' process='$processName' title='$windowTitle' folder='$gameFolder' subfolders='$createSubdirectories' nvidiaNames='$nvidiaStyleNames'"
+    Write-HelperLog "saved subfolders='$createSubdirectories' timestamped='$nvidiaStyleNames'"
 } catch {
-    Write-HelperLog "error='$($_.Exception.Message)' original='$replayPath' process='$processName' title='$windowTitle'"
+    Write-HelperLog "routing-error='$($_.Exception.GetType().Name)' line=$($_.InvocationInfo.ScriptLineNumber)"
     $gameFolder = $null
 }
 
@@ -202,6 +202,6 @@ if ([Environment]::GetEnvironmentVariable('OBS_TRIGGER_NOTIFICATION') -eq 'true'
         [ReplayOverlay]::Display($detail, $routed, $hwnd)
         Write-HelperLog "overlay-complete routed='$routed'"
     } catch {
-        Write-HelperLog "notification-error='$($_.Exception.Message)'"
+        Write-HelperLog "notification-error='$($_.Exception.GetType().Name)' line=$($_.InvocationInfo.ScriptLineNumber)"
     }
 }
