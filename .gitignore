@@ -1,0 +1,12 @@
+*.bak
+*.log
+*.zip
+*.mp4
+*.mkv
+*.mov
+*.flv
+*.ts
+Thumbs.db
+Desktop.ini
+.vs/
+.vscode/
